@@ -177,6 +177,9 @@ case "$component" in
     "ogx")
         "${SCRIPT_DIR}/gather_ogx.sh"
         ;;
+    "dataconnecthub")
+        "${SCRIPT_DIR}/gather_dataconnecthub.sh"
+        ;;
     "all")
         # Track component jobs and report failures.
         declare -A job_pids
@@ -198,6 +201,7 @@ case "$component" in
         "${SCRIPT_DIR}/gather_aigateway.sh" & job_pids[$!]="aigateway"
         "${SCRIPT_DIR}/gather_mcp_lifecycle_operator.sh" & job_pids[$!]="mcplo"
         "${SCRIPT_DIR}/gather_ogx.sh" & job_pids[$!]="ogx"
+        "${SCRIPT_DIR}/gather_dataconnecthub.sh" & job_pids[$!]="dataconnecthub"
 
         echo "Waiting for ${#job_pids[@]} jobs to complete..."
         for pid in "${!job_pids[@]}"; do

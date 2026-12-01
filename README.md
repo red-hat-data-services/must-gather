@@ -36,6 +36,7 @@ This script also collects data from all the namespaces that has
 - `llmbatchgateways.batch.llm-d.ai` for Batch Gateway (included by default on OCP; opt-in on xKS with `ENABLE_BATCH_GATEWAY=true`)
 - `mcpservers` for MCP Lifecycle Operator
 - `ogxservers` for OGX Operator
+- `dataconnectservices.dataconnecthub.opendatahub.io` `initdataconnections.dataconnecthub.opendatahub.io` `initdataconnectiontypes.dataconnecthub.opendatahub.io` for Data Connect Hub
 
 ## Usage on OpenShift
 
@@ -67,6 +68,7 @@ Full list of supported components see table below:
 | aigateway       | AI Gateway; optional Batch Gateway, MaaS, Grid  |
 | mcplo           | MCP Lifecycle Operator                          |
 | ogx             | OGX Operator                                    |
+| dataconnecthub  | Data Connect Hub                                |
 
 for example to 'kserve':
 
