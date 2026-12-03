@@ -1,6 +1,6 @@
 # To get kubectl CLI (1.33.3)
-FROM registry.redhat.io/openshift4/ose-cli-rhel9@sha256:2a8b58f028a9a4a0345ad1f809e47fb9913d7f77c731bfd785819e1c71be9472 AS builder
-FROM registry.redhat.io/openshift4/ose-must-gather-rhel9:v4.22@sha256:7a095d2a811d6a837d5e67c9263fdef2d3f8cc926f849c48493e50f6c862a3b7
+FROM registry.redhat.io/openshift4/ose-cli-rhel9@sha256:29fe575e6e27351b2730622b16e668c10d5fe670e5939a4e9291538126896b0c AS builder
+FROM registry.redhat.io/openshift4/ose-must-gather-rhel9:v4.22@sha256:9d562446af69f79cd2627e0aa54e4a812d0fc5b3f7c2036e16ece9e12c29933a
 # copy original gather from base image to gather_original
 RUN mv /usr/bin/gather /usr/bin/gather_original
 # Copy kubectl from builder stage
