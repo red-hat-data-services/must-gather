@@ -36,6 +36,12 @@ This script also collects data from all the namespaces that has
 - `llmbatchgateways.batch.llm-d.ai` for Batch Gateway (included by default on OCP; opt-in on xKS with `ENABLE_BATCH_GATEWAY=true`)
 - `mcpservers` for MCP Lifecycle Operator
 - `ogxservers` for OGX Operator
+- `dataconnectservices.dataconnecthub.opendatahub.io` `initdataconnections.dataconnecthub.opendatahub.io` `initdataconnectiontypes.dataconnecthub.opendatahub.io` for Data Connect Hub
+- OpenShell gateway, supervisor, sandbox, and Agent Sandbox namespaces discovered by labels; includes optional `sandboxes.agents.x-k8s.io` resources and RuntimeClass/KataConfig diagnostics. Use `OPENSHELL_NAMESPACE` to include an additional namespace.
+
+## Before sharing collected data
+
+Must-gather output can contain sensitive data. Review it before sharing and consider [must-gather-clean](https://github.com/openshift/must-gather-clean#running-must-gather-clean) to omit or obfuscate data in the collected bundle.
 
 ## Usage on OpenShift
 
@@ -67,6 +73,8 @@ Full list of supported components see table below:
 | aigateway       | AI Gateway; optional Batch Gateway, MaaS, Grid  |
 | mcplo           | MCP Lifecycle Operator                          |
 | ogx             | OGX Operator                                    |
+| dataconnecthub  | Data Connect Hub                                |
+| openshell       | OpenShell                                       |
 
 for example to 'kserve':
 
@@ -298,6 +306,7 @@ export APPLICATIONS_NAMESPACE=<name-for-applications-namespace>
 export MODEL_REGISTRIES_NAMESPACE=<name-for-model-registries-namespace>
 export DATA_REGISTRY_NS=<name-for-data-registry-namespace>
 export MAAS_NAMESPACE=<name-for-maas-namespace>
+export OPENSHELL_NAMESPACE=<name-for-openshell-namespace>
 export RHAI_HELM_CHART_NS=<name-for-rhai-helm-chart-namespace>
 
 ```
