@@ -115,6 +115,7 @@ else
         aks) resources+=("azurekubernetesengines.infrastructure.opendatahub.io") ;;
         cks) resources+=("coreweavekubernetesengines.infrastructure.opendatahub.io") ;;
         eks) resources+=("awskubernetesengines.infrastructure.opendatahub.io") ;;
+        gke) resources+=("googlekubernetesengines.infrastructure.opendatahub.io") ;;
     esac
     # xKS defaults to KServe and AI Gateway; COMPONENT selects a single component.
     component=${COMPONENT:-xks-default}
