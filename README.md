@@ -37,6 +37,7 @@ This script also collects data from all the namespaces that has
 - `mcpservers` for MCP Lifecycle Operator
 - `ogxservers` for OGX Operator
 - `dataconnectservices.dataconnecthub.opendatahub.io` `initdataconnections.dataconnecthub.opendatahub.io` `initdataconnectiontypes.dataconnecthub.opendatahub.io` for Data Connect Hub
+- `rayjobs` `rayclusters` in namespaces with RayJobs submitted through Training Service (`trainingservices.components.platform.opendatahub.io` is collected with the other component CRs)
 - OpenShell gateway, supervisor, sandbox, and Agent Sandbox namespaces discovered by labels; includes optional `sandboxes.agents.x-k8s.io` resources and RuntimeClass/KataConfig diagnostics. Use `OPENSHELL_NAMESPACE` to include an additional namespace.
 
 ## Before sharing collected data
@@ -74,6 +75,7 @@ Full list of supported components see table below:
 | mcplo           | MCP Lifecycle Operator                          |
 | ogx             | OGX Operator                                    |
 | dataconnecthub  | Data Connect Hub                                |
+| trainingservice | Training Service (Training API)                 |
 | openshell       | OpenShell                                       |
 
 for example to 'kserve':
