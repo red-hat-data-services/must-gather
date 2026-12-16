@@ -95,6 +95,7 @@ if [[ "${K8S_DISTRO}" == "ocp" ]]; then
       "sparkoperators.components.platform.opendatahub.io"
       "mcplifecycleoperators.components.platform.opendatahub.io"
       "ogxs.components.platform.opendatahub.io"
+      "trainingservices.components.platform.opendatahub.io"
     )
     get_operator_resource "${resources[@]}"
 
@@ -183,6 +184,9 @@ case "$component" in
     "dataconnecthub")
         "${SCRIPT_DIR}/gather_dataconnecthub.sh"
         ;;
+    "trainingservice")
+        "${SCRIPT_DIR}/gather_trainingservice.sh"
+        ;;
     "all")
         # Track component jobs and report failures.
         declare -A job_pids
@@ -205,6 +209,7 @@ case "$component" in
         "${SCRIPT_DIR}/gather_mcp_lifecycle_operator.sh" & job_pids[$!]="mcplo"
         "${SCRIPT_DIR}/gather_ogx.sh" & job_pids[$!]="ogx"
         "${SCRIPT_DIR}/gather_dataconnecthub.sh" & job_pids[$!]="dataconnecthub"
+        "${SCRIPT_DIR}/gather_trainingservice.sh" & job_pids[$!]="trainingservice"
 
         "${SCRIPT_DIR}/gather_openshell.sh" & job_pids[$!]="openshell"
 
