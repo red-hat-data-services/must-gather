@@ -117,10 +117,11 @@ Supported platforms:
 - **CKS** (CoreWeave Kubernetes)
 - **AKS** (Azure Kubernetes Service)
 - **EKS** (Amazon Elastic Kubernetes Service)
+- **GKE** (Google Kubernetes Engine)
 - **OpenShift** with RHAII - see [Usage on OpenShift](#usage-on-openshift) above
 
 > **Note for OpenShift RHAII Users:** The default full OpenShift gather collects all components. The KServe component includes LLM-D resource collection.
-> The Kubernetes Job approach below is primarily intended for non-OpenShift platforms (CKS, AKS, EKS).
+> The Kubernetes Job approach below is primarily intended for non-OpenShift platforms (CKS, AKS, EKS, GKE).
 
 > **Custom Namespaces:** If you used custom namespaces, add the appropriate environment variables to the Job spec. See the [Developer Guide](#developer-guide) section for the complete list of namespace variables.
 
